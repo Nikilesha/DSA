@@ -1,32 +1,13 @@
-import java.util.*;
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        /*
-        //MY APPROACH
-        HashMap<Integer,Integer> map = new HashMap<>();
-        boolean hasDuplicates = false; 
-        for(int num : nums){
-            map.put(num,map.getOrDefault(num,0)+1);
-        }
-
-        for(int id: nums){
-            if(map.get(id)>1){
-                hasDuplicates = true;
-            }
-        }
-
-        return hasDuplicates;
-        */
-
-        HashSet<Integer> map = new HashSet<>();
-
-        for(int num:nums){
-            if(!map.add(num)){
+        HashSet<Integer> set = new HashSet<>();
+        for(int i=0;i<nums.length;i++){
+            if(set.contains(nums[i])){
                 return true;
             }
+            set.add(nums[i]);
+
         }
         return false;
-
-
     }
 }
