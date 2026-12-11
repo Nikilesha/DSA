@@ -1,5 +1,6 @@
 class Solution {
     public int majorityElement(int[] nums) {
+        /*
         // brute force
         HashMap<Integer,Integer> map=new HashMap<>();
         for(int num:nums){
@@ -12,6 +13,24 @@ class Solution {
             }
         }
         return -1;
+        */
+
+        int candidate = 0;
+        int count = 0;
+
+        for(int num:nums){
+            if(count ==0){
+                candidate = num;
+            }
+            if(num == candidate){
+                count++;
+            }
+            else{
+                count--;
+            }
+        }
+
+        return candidate;
         
     }
 }
